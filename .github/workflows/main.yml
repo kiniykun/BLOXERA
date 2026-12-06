@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -20,26 +20,40 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Unzip the project
-        run: unzip -q ro26-main.zip
+      - name: Unzip the project into the repo and delete the zip
+        if: hashFiles('*.zip') != ''
+        run: |
+          for z in *.zip; do
+            rm -rf /tmp/unpack && mkdir /tmp/unpack
+            unzip -q "$z" -d /tmp/unpack -x '*/.github/*' '.github/*'
+            src=/tmp/unpack
+            if [ "$(ls -A /tmp/unpack | wc -l)" = "1" ] && [ -d "$(ls -d /tmp/unpack/* | head -1)" ]; then
+              src="$(ls -d /tmp/unpack/* | head -1)"
+            fi
+            cp -a "$src"/. .
+            git rm -q "$z"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Unzip project and delete zip"
+          git push
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
 
       - name: Install
-        working-directory: ro26-main
         run: npm ci
 
       - name: Build
-        working-directory: ro26-main
         run: node scripts/build.mjs
 
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ro26-main/_site
+          path: _site
 
   deploy:
     needs: build
