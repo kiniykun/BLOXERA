@@ -1,0 +1,40 @@
+{
+	"binaryType": "WebClientApp",
+	"version": "0.749.0.7491426",
+	"clientVersionUpload": "version-aef21dbbee1e453e",
+	"cdnBase": "https://setup.rbxcdn.com/webclient/version-aef21dbbee1e453e-RobloxWebClient/",
+	"pinnedAt": "2026-12-02T03:29:35.464Z",
+	"core": {
+		"WasmPlayer.js": {
+			"size": 43618,
+			"sha256": "9bb9474d020a26315847ccfe66ee743cc3546ba14e88fd3d637c9eb99aea7ae4"
+		},
+		"WebClient.js": {
+			"size": 171077,
+			"sha256": "c09b2ddb0466f5945c9ef6fac72637443b79a0629c43d53ceb12d334166c3462"
+		},
+		"WebClient.wasm": {
+			"size": 104059139,
+			"sha256": "89741c54aa3b845fb9d3a229078189dac423c22fae0b5049596d3c9451e017d2"
+		},
+		"WebClient.fsindex.txt": {
+			"size": 56239,
+			"sha256": "7a19c179e6b53dcc06069f8a2170c4d8f12b90f18db86df4d04f741548b86f8f"
+		},
+		"audio-processor-fast.js": {
+			"size": 2038,
+			"sha256": "6b75b80b356febfff0f1d223963673d87b3c8564a276de560c473641c6c06cef"
+		}
+	},
+	"content": {
+		"files": 2913,
+		"bytes": 130308845
+	},
+	"flags": {
+		"WebClientApp": "flags/WebClientApp.json",
+		"WindowsWebClientApp": "flags/WebClientApp.json",
+		"MacWebClientApp": "flags/WebClientApp.json",
+		"AndroidWebClientApp": "flags/WebClientApp.json",
+		"iOSWebClientApp": "flags/WebClientApp.json"
+	}
+}
