@@ -36,3 +36,4 @@ jobs:
             git rm -q -f "$z"
           done
           git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.no
