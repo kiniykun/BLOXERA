@@ -36,4 +36,41 @@ jobs:
             git rm -q -f "$z"
           done
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.no
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Unzip project and delete zip" || echo "Nothing to commit"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Cache engine downloads
+        uses: actions/cache@v4
+        with:
+          path: .cache/engine
+          key: engine-${{ hashFiles('engine/pin.json') }}
+
+      - name: Build
+        run: node scripts/build.mjs --engine local
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
